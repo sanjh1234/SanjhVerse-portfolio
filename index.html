@@ -386,7 +386,7 @@ const drawSpace=()=>{
  const cx=W/2,cy=H/2;
  for(const s of stars){
   s.y-=vy*s.z;s.x-=vx*s.z;
-  if(warp>.02){const dx=s.x-cx,dy=s.y-cy;s.x+=dx*.06*warp*s.z;s.y+=dy*.06*warp*s.z;if(s.x<0||s.x>W||s.y<0||s.y>H){s.x=cx+(Math.random()-.5)*W*.25;s.y=cy+(Math.random()-.5)*H*.25}}
+  if(warp>.02){const dx=s.x-cx,dy=s.y-cy;s.x+=dx*.06*warp*s.z;s.y+=dy*.06*warp*s.z;if(s.x<0||s.x>W||s.y<0||s.y>H){s.x=Math.random()*W;s.y=Math.random()*H}}
   else{if(s.y<-10)s.y+=H+20;else if(s.y>H+10)s.y-=H+20;if(s.x<-10)s.x+=W+20;else if(s.x>W+10)s.x-=W+20}
   const px=s.x-pmx*44*s.z,py=s.y-pmy*44*s.z,a=.3+.7*s.z*(.65+.35*Math.sin(T*.002+s.t));
   sc.strokeStyle=sc.fillStyle=`rgba(245,241,232,${a.toFixed(2)})`;
