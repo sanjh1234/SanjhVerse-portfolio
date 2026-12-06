@@ -1,5 +1,7 @@
 # SanjhVerse
 
+[![SanjhVerse portfolio: my name at the centre of a solar system of skill planets over a dusk starfield](assets/screenshot.jpg)](https://sanjhverse-portfolio.netlify.app/)
+
 The personal portfolio of **Sanjh Raj**, Software Engineer in Bengaluru, built as its own little universe.
 
 **Live site:** [sanjhverse-portfolio.netlify.app](https://sanjhverse-portfolio.netlify.app/)

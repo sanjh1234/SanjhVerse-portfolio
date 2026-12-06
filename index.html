@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanjh Raj Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+IDxkZWZzPiA8cmFkaWFsR3JhZGllbnQgaWQ9InAiIGN4PSIuMzYiIGN5PSIuMzIiIHI9Ii44Ij4gPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZlM2NmIi8+IDxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiNmZjdhNTkiLz4gPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2EyYTNhIi8+IDwvcmFkaWFsR3JhZGllbnQ+IDwvZGVmcz4gPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwYjEwMjAiLz4gPGNpcmNsZSBjeD0iMTMiIGN5PSIxNSIgcj0iMS42IiBmaWxsPSIjZjVmMWU4IiBvcGFjaXR5PSIuOCIvPiA8Y2lyY2xlIGN4PSI1MiIgY3k9IjUwIiByPSIxLjMiIGZpbGw9IiNmNWYxZTgiIG9wYWNpdHk9Ii42Ii8+IDxjaXJjbGUgY3g9IjUwIiBjeT0iMTMiIHI9IjEiIGZpbGw9IiNmNWYxZTgiIG9wYWNpdHk9Ii43Ii8+IDxwYXRoIGQ9Ik03LjUgMzcuNSBBMjYgOC41IC0yMCAwIDEgNTYuNSAyNi41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmIzOGEiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9Ii41NSIvPiA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxNCIgZmlsbD0idXJsKCNwKSIvPiA8cGF0aCBkPSJNNTYuNSAyNi41IEEyNiA4LjUgLTIwIDAgMSA3LjUgMzcuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZiMzhhIiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDwvc3ZnPg==">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#070a16">
 <meta name="description" content="SanjhVerse: the universe of Sanjh Raj, Software Engineer in Bengaluru working on React.js, JavaScript, SQL analytics and automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +85,7 @@ main,nav,footer{position:relative;z-index:1}
 .orbit .pl .halo{fill:none;stroke:var(--acc2);stroke-width:1.5;stroke-dasharray:3 4;opacity:0}
 .orbit .pl.on .halo{opacity:1}
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:min(92%,760px)}
-.core h1{font-size:clamp(46px,9vw,108px);line-height:.95;text-shadow:0 2px 30px rgba(7,10,22,.9)}
+.core h1{display:inline-block;font-size:clamp(46px,9vw,108px);line-height:.95;text-shadow:0 2px 30px rgba(7,10,22,.9)}
 .core p{margin:14px 0 0;font:500 clamp(16px,2vw,20px) "Space Grotesk",sans-serif;color:var(--acc2);text-shadow:0 1px 12px #070a16}
 .hrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);max-width:1180px;margin:8px auto 0;align-items:start}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -454,7 +458,7 @@ $("#menu").addEventListener("click",()=>{const o=$("#links").classList.toggle("o
 const orbit=$("#orbit"),osvg=$("#osvg");let PL=[],ang=SKILLS.map((_,i)=>i*1.37+.5),osel=0,opause=false,F,B;
 const obuild=()=>{
  const OW=orbit.clientWidth,OH=orbit.clientHeight,cx=OW/2,cy=OH/2,small=OW<600,base=small?OW*.4:Math.min(OW*.48,OH*1.25);
- const rings=SKILLS.map((_,i)=>{const rx=base*(.36+.16*i);return{rx,ry:Math.min(rx*(small?.62:.34),OH*.45)}});
+ const nh=orbit.querySelector(".core h1").getBoundingClientRect().width/2,inner=small?base*.36:Math.max(base*.36,Math.min(nh+105,base*.66));const rings=SKILLS.map((_,i)=>{const rx=inner+(base-inner)*i/4;return{rx,ry:Math.min(rx*(small?.62:.34),OH*.45)}});
  const sr=Math.min(OW,OH)*(small?.12:.11);
  osvg.innerHTML=`<defs>${OC.map((c,i)=>`<radialGradient id="pg${i}" cx=".33" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".28" stop-color="${c}"/><stop offset="1" stop-color="#140c2a"/></radialGradient>`).join('')}<radialGradient id="sg"><stop offset="0" stop-color="#ffb38a" stop-opacity=".55"/><stop offset=".45" stop-color="#ff7a59" stop-opacity=".18"/><stop offset="1" stop-color="#ff7a59" stop-opacity="0"/></radialGradient><radialGradient id="sun" cx=".4" cy=".38"><stop offset="0" stop-color="#fff3e6"/><stop offset=".5" stop-color="#ffb38a"/><stop offset="1" stop-color="#ff7a59"/></radialGradient></defs>
  ${rings.map(r=>`<ellipse cx="${cx}" cy="${cy}" rx="${r.rx}" ry="${r.ry}" fill="none" stroke="#f5f1e8" stroke-opacity=".13"/>`).join('')}
