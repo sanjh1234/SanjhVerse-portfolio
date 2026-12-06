@@ -1,69 +1,44 @@
-# React + TypeScript + Vite
+# SanjhVerse
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The personal portfolio of **Sanjh Raj**, Software Engineer in Bengaluru, built as its own little universe.
 
-Currently, two official plugins are available:
+**Live site:** [sanjhverse-portfolio.netlify.app](https://sanjhverse-portfolio.netlify.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+"Sanjh" means dusk, so the whole site is a dusk-to-night sky you fly through. Every section is a region of space with its own nebula colour, and every click and swipe leaves a different mark.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Live starfield** drawn on Canvas, with parallax that follows the pointer, star streaks when you scroll, and a warp jump when you navigate between sections
+- **Skill solar system**: skill groups orbit the name as planets; select one to see its skills
+- **Seven click effects** (sparks, shockwave, shooting stars, constellation, ringed planet, spiral, embers) that never repeat back to back, plus shooting stars on swipe
+- **Swipeable project carousel** with filters, 3D tilt and a glow that follows the pointer
+- **Skill constellations** chart, drawn in SVG
+- **Ctrl/⌘ K navigator** to jump to any section or run quick actions
+- **Contact form** using Netlify Forms, with a spam honeypot and a ready-to-send email fallback
+- **Accessible:** keyboard support throughout, ARIA labels, and all animation off when the device asks for reduced motion
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+HTML5 · CSS3 · JavaScript (ES6+) · Canvas 2D API · SVG · IntersectionObserver · ResizeObserver · Pointer Events · Netlify
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+No framework, build step or dependencies: everything lives in `index.html`.
+
+## Run locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python -m http.server 8000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The contact form only sends on Netlify; locally it falls back to opening an email.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Deploy
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Netlify serves the repository root as-is (see `netlify.toml`). Pushing to `main` deploys automatically.
+
+The earlier React + TypeScript version of the portfolio is kept on the `v1-react` branch.
+
+## Contact
+
+[sanjhraj7@gmail.com](mailto:sanjhraj7@gmail.com) · [LinkedIn](https://www.linkedin.com/in/sanjh-raj) · [GitHub](https://github.com/sanjh1234)
